@@ -16,8 +16,12 @@ const TODAY = KST.toISOString().slice(0, 10);
 // 네이버 데이터랩에 물어볼 '상시 후보' 풀. 여기에 없어도 매주 Claude가 유튜브·구글 급상승에서
 // 새 후보를 자동으로 뽑아 함께 검증하므로, 직접 손댈 필요는 없습니다(선택 사항).
 const SEEDS = {
-  food: ['붕어빵', '크리스마스 케이크', '뱅쇼', '군고구마', '약과', '호떡', '떡국', '딸기 케이크', '밀크티', '핫초코'],
-  item: ['핫팩', '전기요', '가습기', '패딩', '플리스', '다이어리', '수면양말', '히터', '귀마개', '손난로'],
+  food: ['붕어빵', '크리스마스 케이크', '뱅쇼', '군고구마', '약과', '호떡', '떡국', '딸기 케이크', '밀크티', '핫초코',
+    '군밤', '어묵탕', '과메기', '방어회', '굴', '샤브샤브', '마라탕', '딸기 디저트', '가래떡', '만두',
+    '단팥죽', '곶감', '귤', '딸기라떼', '와플', '츄러스', '크로플', '훠궈', '닭갈비', '팥빙수'],
+  item: ['핫팩', '전기요', '가습기', '패딩', '플리스', '다이어리', '수면양말', '히터', '귀마개', '손난로',
+    '목도리', '장갑', '롱패딩', '기모 바지', '전기장판', '온수매트', '보온병', '텀블러', '핫팩 파우치', '캘린더',
+    '새해 선물', '설 선물세트', '핸드크림', '립밤', '어그부츠', '니트', '무스탕', '레깅스', '핫초코 믹스', '미니 가습기'],
 };
 
 const log = (...a) => console.log('[build]', ...a);
@@ -65,11 +69,11 @@ async function naverRank(words) {
       if (cur <= 0) continue;
       const wow = prev ? ((cur - prev) / prev) * 100 : 100;
       const vsBase = base ? ((cur - base) / base) * 100 : 100;
-      if (wow < 15 || vsBase < 15) continue; // 이번 주 신규 상승이 아니면 제외
+      if (wow < 10 || vsBase < 10) continue; // 이번 주 신규 상승이 아니면 제외
       scores.push({ kw: r.title, score: Math.round(cur), change: Math.round(wow) });
     }
   }
-  return scores.sort((a, b) => b.change - a.change).slice(0, 6);
+  return scores.sort((a, b) => b.change - a.change).slice(0, 8);
 }
 
 // ── 1-2) 시즌 캘린더: 날짜를 코드가 직접 계산 (설·추석은 음력 변환, 손댈 필요 없음) ──
@@ -111,13 +115,48 @@ function seasonEvents(maxItems = 3) {
 }
 
 // ── 2) 유튜브 인기 급상승(한국) 제목: 할당량 1유닛 ─────────────────────────────
-async function youtubeTitles() {
-  const u = new URL('https://www.googleapis.com/youtube/v3/videos');
+const YT = 'https://www.googleapis.com/youtube/v3';
+const ytVideo = (v) => ({
+  id: v.id.videoId || v.id,
+  title: v.snippet.title,
+  channel: v.snippet.channelTitle,
+  views: Number(v.statistics?.viewCount || 0),
+  thumb: v.snippet.thumbnails?.medium?.url || '',
+  desc: v.snippet.description || '',
+});
+async function youtubePopular() {
+  const u = new URL(`${YT}/videos`);
   u.search = new URLSearchParams({
-    part: 'snippet', chart: 'mostPopular', regionCode: 'KR', maxResults: '30', key: ENV.YOUTUBE_API_KEY,
+    part: 'snippet,statistics', chart: 'mostPopular', regionCode: 'KR', maxResults: '50', key: ENV.YOUTUBE_API_KEY,
   });
-  const j = await jfetch(u);
-  return j.items.map((v) => v.snippet.title);
+  return (await jfetch(u)).items.map(ytVideo);
+}
+
+// 2-1) 푸드·편의점 신상 영상: 인기 급상승 중 키워드 필터 + 최근 7일 '편의점 신상' 검색(조회수순)
+const FOOD_RE = /편의점|CU|GS25|세븐일레븐|이마트24|신상|신제품|먹방|디저트|간식|라면|과자|맛집|레시피|케이크|빵|치킨|떡볶이/i;
+async function youtubeFood(popular) {
+  const picked = popular.filter((v) => FOOD_RE.test(v.title) || FOOD_RE.test(v.desc.slice(0, 200)));
+  let found = [];
+  try {
+    const since = new Date(Date.now() - 7 * 86400000).toISOString();
+    const s = new URL(`${YT}/search`);
+    s.search = new URLSearchParams({
+      part: 'snippet', q: '편의점 신상', type: 'video', order: 'viewCount', regionCode: 'KR',
+      relevanceLanguage: 'ko', publishedAfter: since, maxResults: '12', key: ENV.YOUTUBE_API_KEY,
+    });
+    const ids = (await jfetch(s)).items.map((i) => i.id.videoId).filter(Boolean);
+    if (ids.length) {
+      const v = new URL(`${YT}/videos`);
+      v.search = new URLSearchParams({ part: 'snippet,statistics', id: ids.join(','), key: ENV.YOUTUBE_API_KEY });
+      found = (await jfetch(v)).items.map(ytVideo);
+    }
+  } catch (e) { log('유튜브 신상 검색 실패(인기 영상 필터만 사용):', e.message); }
+  const seen = new Set();
+  return [...picked, ...found]
+    .filter((v) => (seen.has(v.id) ? false : seen.add(v.id)))
+    .sort((a, b) => b.views - a.views)
+    .slice(0, 6)
+    .map(({ id, title, channel, views, thumb }) => ({ id, title, channel, views, thumb }));
 }
 
 // ── 3) 구글 트렌드 급상승 RSS (비공식·보조) — 실패하면 null → 코너 통째로 숨김 ───
@@ -176,6 +215,11 @@ function render(d) {
     ? `<section class="box"><h2>지금 구글에서 급상승 중인 검색어 <small>보조 지표</small></h2><div class="grid2">${d.google
         .map((g) => `<div class="mini"><b>${esc(g.kw)}</b><em>${esc(g.traffic)}</em><p>${esc(g.news)}</p></div>`).join('')}</div></section>`
     : ''; // 실패 시 코너 통째로 건너뜀
+  const fmt = (n) => (n >= 10000 ? `${(n / 10000).toFixed(n >= 100000 ? 0 : 1)}만` : String(n));
+  const videos = (d.videos || []).length
+    ? `<section class="box"><h2>유튜브 푸드 · 편의점 신상 영상 <small>인기 · 최근 7일</small></h2><div class="grid2">${d.videos
+        .map((v) => `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${v.thumb ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : ''}<b>${esc(v.title)}</b><span>${esc(v.channel)} · 조회수 ${fmt(v.views)}</span></a>`).join('')}</div></section>`
+    : ''; // 실패/결과 없음 → 코너 통째로 건너뜀
   const season = (d.season || []).length
     ? `<section class="box" style="background:#173A2E;color:#fff;border:0"><small style="color:#F2C879;font-weight:700">SEASON PREVIEW</small><h2 style="margin:6px 0 16px">다가오는 시즌 트렌드</h2><div class="grid2">${d.season
         .map((e) => `<div class="mini" style="background:#1F4A3C"><b style="color:#F2C879;font-size:26px">${esc(e.label)}</b> <em style="color:#F2C879">${e.left === 0 ? 'D-DAY' : 'D-' + e.left}</em><h3 style="margin:6px 0">${esc(e.name)}</h3><p style="color:#E5EFE9">${esc(e.desc)}</p></div>`).join('')}</div></section>`
@@ -191,20 +235,24 @@ h3{font-size:22px;margin:12px 0 6px}p{line-height:1.6;color:#46423A;font-size:15
 .bar{height:8px;background:#EFE8DB;border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#E8452C}
 .box{background:#fff;border:1px solid #E7DFD2;border-radius:24px;padding:28px;margin-top:32px}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
 .mini{background:#FBF7F0;border-radius:14px;padding:14px 16px}.mini em{float:right;color:#C53A22;font-style:normal;font-weight:700;font-size:13px}.mini p{font-size:13px;margin-top:6px}
+.vid{display:block;background:#FBF7F0;border-radius:14px;padding:10px;text-decoration:none;color:inherit}.vid img{width:100%;border-radius:10px;display:block}
+.vid b{display:block;margin:10px 4px 4px;font-size:15px;line-height:1.4}.vid span{display:block;margin:0 4px 4px;font-size:12px;color:#5B564C}
 footer{margin-top:40px;font-size:13px;color:#5B564C;line-height:1.7}</style></head><body><main>
 <div class="sub">${d.date} 기준 · 매주 월요일 오전 6시 자동 업데이트</div>
 <h1>금주의 트렌드</h1><div class="sub">${esc(d.headline)}</div>
-<div class="grid">${cards}</div>${rising}${season}
+<div class="grid">${cards}</div>${videos}${rising}${season}
 <footer>상대지수는 네이버 데이터랩이 제공하는 상대 지표이며 실제 검색 횟수가 아닙니다. 출처: 네이버 데이터랩 · 유튜브 · 구글 트렌드(보조).<br>일부 링크는 제휴 링크일 수 있으며 구매 시 운영자가 수수료를 받을 수 있습니다.</footer>
 </main></body></html>`;
 }
 
 // ── main ────────────────────────────────────────────────────────────────────
 (async () => {
-  const out = { date: TODAY, headline: '', cards: [], google: null, season: [] };
+  const out = { date: TODAY, headline: '', cards: [], google: null, season: [], videos: [] };
   const raw = { food: [], item: [], yt: [] };
 
-  try { raw.yt = await youtubeTitles(); } catch (e) { log('유튜브 실패, 건너뜀:', e.message); }
+  let popular = [];
+  try { popular = await youtubePopular(); raw.yt = popular.map((v) => v.title); } catch (e) { log('유튜브 실패, 건너뜀:', e.message); }
+  if (popular.length) { try { out.videos = await youtubeFood(popular); } catch (e) { log('유튜브 푸드 코너 실패, 건너뜀:', e.message); } }
   try { out.google = await googleRising(); } catch (e) { log('구글 급상승 실패 → 코너 숨김:', e.message); }
   try { out.season = seasonEvents(3); } catch (e) { log('시즌 코너 실패, 건너뜀:', e.message); }
 
@@ -212,7 +260,7 @@ footer{margin-top:40px;font-size:13px;color:#5B564C;line-height:1.7}</style></he
   let extra = { food: [], item: [] };
   try { extra = await candidates({ youtubeTitles: raw.yt, googleRising: out.google }); } catch (e) { log('후보 자동 추출 실패, 상시 풀만 사용:', e.message); }
   for (const cat of ['food', 'item']) {
-    const pool = [...new Set([...(extra[cat] || []), ...SEEDS[cat]])].slice(0, 25);
+    const pool = [...new Set([...(extra[cat] || []), ...SEEDS[cat]])].slice(0, 40);
     try { raw[cat] = await naverRank(pool); } catch (e) { log(`네이버 ${cat} 실패, 건너뜀:`, e.message); }
   }
 
