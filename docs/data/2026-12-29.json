@@ -5,82 +5,71 @@
     {
       "cat": "food",
       "kw": "샤브샤브",
-      "why": "검색량이 늘고 있어요.",
+      "why": "지난주보다 검색이 16% 늘었어요.",
       "score": 64,
       "change": 16
     },
     {
       "cat": "food",
       "kw": "딸기 케이크",
-      "why": "검색량이 늘고 있어요.",
+      "why": "지난주보다 검색이 48% 늘었어요.",
       "score": 57,
       "change": 48
     },
     {
       "cat": "item",
       "kw": "롱패딩",
-      "why": "검색량이 늘고 있어요.",
+      "why": "지난주보다 검색이 53% 늘었어요.",
       "score": 40,
       "change": 53
     },
     {
       "cat": "food",
       "kw": "뱅쇼",
-      "why": "검색량이 늘고 있어요.",
+      "why": "지난주보다 검색이 56% 늘었어요.",
       "score": 39,
       "change": 56
     },
     {
       "cat": "food",
       "kw": "떡국",
-      "why": "검색량이 늘고 있어요.",
+      "why": "지난주보다 검색이 82% 늘었어요.",
       "score": 30,
       "change": 82
     },
     {
       "cat": "food",
       "kw": "단팥죽",
-      "why": "검색량이 늘고 있어요.",
+      "why": "지난주보다 검색이 40% 늘었어요.",
       "score": 11,
       "change": 40
     },
     {
       "cat": "item",
       "kw": "귀마개",
-      "why": "검색량이 늘고 있어요.",
+      "why": "지난주보다 검색이 37% 늘었어요.",
       "score": 9,
       "change": 37
     },
     {
       "cat": "item",
       "kw": "새해 선물",
-      "why": "검색량이 늘고 있어요.",
+      "why": "지난주보다 2배 이상 검색이 늘었어요.",
       "score": 5,
       "change": 195
-    },
-    {
-      "cat": "food",
-      "kw": "팥빙수",
-      "why": "검색량이 늘고 있어요.",
-      "score": 2,
-      "change": 35
-    },
-    {
-      "cat": "item",
-      "kw": "설 선물세트",
-      "why": "검색량이 늘고 있어요.",
-      "score": 1,
-      "change": 82
-    },
-    {
-      "cat": "item",
-      "kw": "핫초코 믹스",
-      "why": "검색량이 늘고 있어요.",
-      "score": 0,
-      "change": 100
     }
   ],
   "google": [
+    {
+      "kw": "가덕도신공항",
+      "traffic": "200+",
+      "news": "가덕신공항 설계부터 AI 시스템 적용…스마트공항으로 건설"
+    },
+    {
+      "kw": "엔화",
+      "traffic": "200+",
+      "news": "245조 쏟아붓고도 엔저 못 막았다…美 쿠바 공격에 日 '비상'"
+    },
     {
       "kw": "임창정",
       "traffic": "200+",
@@ -100,16 +89,6 @@
       "kw": "풍자",
       "traffic": "200+",
       "news": "37kg 뺀 풍자 확 달라져, 이러니 보정 의혹 나오지 [DA★]"
-    },
-    {
-      "kw": "아이파크몰 용산점",
-      "traffic": "100+",
-      "news": "아이파크몰 용산점, 캡콤 팝업…'몬스터헌터' 등 굿즈 판매"
-    },
-    {
-      "kw": "공공기관",
-      "traffic": "1000+",
-      "news": "李 \"조직 이기주의, 억지 주장에 흔들려선 안 돼\"‥공공기관 이전 거듭 강조"
     }
   ],
   "season": [
@@ -137,42 +116,42 @@
       "id": "kBffeMjGJe4",
       "title": "일본 편의점에서 발견한 신상 아이스크림",
       "channel": "공간 탐닉 Space Tamnik",
-      "views": 356076,
+      "views": 356400,
       "thumb": "https://i.ytimg.com/vi/kBffeMjGJe4/mqdefault.jpg"
     },
     {
       "id": "K6dcvSxrxnE",
       "title": "요즘 관장음료로 불린다는 편의점 신상 펩시",
       "channel": "이건 왜?",
-      "views": 298870,
+      "views": 299654,
       "thumb": "https://i.ytimg.com/vi/K6dcvSxrxnE/mqdefault.jpg"
     },
     {
       "id": "2fMa-dPUj-Q",
       "title": "내가 이거 추천 안 하는 이유 #편의점 #신상",
       "channel": "냠냠",
-      "views": 182561,
+      "views": 182616,
       "thumb": "https://i.ytimg.com/vi/2fMa-dPUj-Q/mqdefault.jpg"
     },
     {
       "id": "A8RtkcrLSA8",
       "title": "코스트코 요즘 신상! 999원 우동면부터 편의점 대란템 3D 아이스크림까지! 솔직리뷰🐷아돼삼TV | 마트리뷰 NO.1채널",
       "channel": "아돼삼TV-사서 써봤더니",
-      "views": 106490,
+      "views": 106510,
       "thumb": "https://i.ytimg.com/vi/A8RtkcrLSA8/mqdefault.jpg"
     },
     {
       "id": "6d1xLThJ4Pg",
       "title": "CU·GS25부터 와플대학·요아정까지, 22종으로 푸짐한 신빵털이",
       "channel": "빵튜브 뽀니 BreadTube",
-      "views": 104239,
+      "views": 104271,
       "thumb": "https://i.ytimg.com/vi/6d1xLThJ4Pg/mqdefault.jpg"
     },
     {
       "id": "lmTMaCCyBOo",
       "title": "에어팟까지 나왔다는 다이소 신상 근황 ㄷㄷ",
       "channel": "살림남 The Life",
-      "views": 102881,
+      "views": 102903,
       "thumb": "https://i.ytimg.com/vi/lmTMaCCyBOo/mqdefault.jpg"
     }
   ]
