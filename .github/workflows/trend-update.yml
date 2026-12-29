@@ -1,0 +1,32 @@
+# .github/workflows/trend-update.yml
+# 매주 월요일 06:00 KST = 일요일 21:00 UTC
+name: trend-update
+on:
+  schedule:
+    - cron: '0 21 * * 0'
+  workflow_dispatch: {}   # 수동 실행 버튼
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      # 외부 패키지 없이 Node 20 내장 fetch만 사용 (npm install 불필요)
+      - run: node scripts/build.js
+        env:
+          NAVER_HUB_ID: ${{ secrets.NAVER_HUB_ID }}
+          NAVER_HUB_SECRET: ${{ secrets.NAVER_HUB_SECRET }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # 결과를 커밋하면 GitHub Pages(docs 폴더)가 자동 반영
+      - run: |
+          git config user.name "trend-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs
+          git commit -m "update $(TZ=Asia/Seoul date +%F)" || echo "no changes"
+          git push
