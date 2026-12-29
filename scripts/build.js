@@ -66,7 +66,7 @@ async function naverRank(words) {
     for (const r of j.results) {
       const v = r.data.map((d) => d.ratio);
       const cur = avg(v.slice(-7)), prev = avg(v.slice(-14, -7)), base = avg(v.slice(0, -14));
-      if (cur <= 0) continue;
+      if (cur < 5) continue; // 검색량이 너무 적어 변화율만 커 보이는 항목 제외
       const wow = prev ? ((cur - prev) / prev) * 100 : 100;
       const vsBase = base ? ((cur - base) / base) * 100 : 100;
       if (wow < 10 || vsBase < 10) continue; // 이번 주 신규 상승이 아니면 제외
@@ -273,9 +273,10 @@ footer{margin-top:40px;font-size:13px;color:#5B564C;line-height:1.7}</style></he
 
   out.headline = ai.headline || '이번 주 가장 많이 찾은 푸드·유행어·아이템';
   for (const cat of ['food', 'item'])
-    for (const r of raw[cat]) out.cards.push({ cat, kw: r.kw, why: ai[cat]?.[r.kw] || '검색량이 늘고 있어요.', score: r.score, change: r.change });
+    for (const r of raw[cat]) out.cards.push({ cat, kw: r.kw, why: ai[cat]?.[r.kw] || (r.change >= 100 ? `지난주보다 ${Math.round(r.change / 100 * 10) / 10}배 이상 검색이 늘었어요.` : `지난주보다 검색이 ${r.change}% 늘었어요.`), score: r.score, change: r.change });
   for (const s of ai.slang || []) out.cards.push({ cat: 'slang', kw: s.kw, why: s.why, score: null, change: 0 });
   out.cards.sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+  out.cards = out.cards.slice(0, 9); // 최대 9개, 조건 충족 항목이 적으면 있는 만큼만
 
   fs.mkdirSync(path.join(DOCS, 'data'), { recursive: true });
   fs.writeFileSync(path.join(DOCS, 'data', `${TODAY}.json`), JSON.stringify(out, null, 2));
