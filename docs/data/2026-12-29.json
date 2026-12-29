@@ -4,10 +4,24 @@
   "cards": [
     {
       "cat": "food",
+      "kw": "샤브샤브",
+      "why": "검색량이 늘고 있어요.",
+      "score": 64,
+      "change": 16
+    },
+    {
+      "cat": "food",
       "kw": "딸기 케이크",
       "why": "검색량이 늘고 있어요.",
       "score": 57,
       "change": 48
+    },
+    {
+      "cat": "item",
+      "kw": "롱패딩",
+      "why": "검색량이 늘고 있어요.",
+      "score": 40,
+      "change": 53
     },
     {
       "cat": "food",
@@ -22,18 +36,65 @@
       "why": "검색량이 늘고 있어요.",
       "score": 30,
       "change": 82
+    },
+    {
+      "cat": "food",
+      "kw": "단팥죽",
+      "why": "검색량이 늘고 있어요.",
+      "score": 11,
+      "change": 40
+    },
+    {
+      "cat": "item",
+      "kw": "귀마개",
+      "why": "검색량이 늘고 있어요.",
+      "score": 9,
+      "change": 37
+    },
+    {
+      "cat": "item",
+      "kw": "새해 선물",
+      "why": "검색량이 늘고 있어요.",
+      "score": 5,
+      "change": 195
+    },
+    {
+      "cat": "food",
+      "kw": "팥빙수",
+      "why": "검색량이 늘고 있어요.",
+      "score": 2,
+      "change": 35
+    },
+    {
+      "cat": "item",
+      "kw": "설 선물세트",
+      "why": "검색량이 늘고 있어요.",
+      "score": 1,
+      "change": 82
+    },
+    {
+      "cat": "item",
+      "kw": "핫초코 믹스",
+      "why": "검색량이 늘고 있어요.",
+      "score": 0,
+      "change": 100
     }
   ],
   "google": [
     {
+      "kw": "임창정",
+      "traffic": "200+",
+      "news": "서하얀, ♥임창정과 신혼각.. \"임착한, 몰래 마중\" 꿀 뚝뚝"
+    },
+    {
       "kw": "사랑이 온다",
-      "traffic": "500+",
+      "traffic": "1000+",
       "news": "‘사랑이 온다’ 배정남, 박유나·미람 삼각 로맨스 본격화"
     },
     {
       "kw": "노동조합",
       "traffic": "1000+",
-      "news": "“정부, 항만공사 통합 용역비 200억 지역 항만공사에 부담시켜”…노조·시민사회 비판"
+      "news": "(보도설명) 재경부는 한국은행 이전 법안 관련 정부의 공공기관 이전계획과 연계하여 검토가 필요하다는 의견을 낸 바 있습니다."
     },
     {
       "kw": "풍자",
@@ -47,13 +108,8 @@
     },
     {
       "kw": "공공기관",
-      "traffic": "500+",
+      "traffic": "1000+",
       "news": "李 \"조직 이기주의, 억지 주장에 흔들려선 안 돼\"‥공공기관 이전 거듭 강조"
-    },
-    {
-      "kw": "클로드",
-      "traffic": "5000+",
-      "news": "'악성코드? 계정단속?'…클로드, 무단 개인정보 수집 논란"
     }
   ],
   "season": [
@@ -74,6 +130,50 @@
       "name": "설 연휴",
       "desc": "선물세트 비교, 귀성길 정보, 차례상 준비 검색이 오르는 흐름",
       "left": 40
+    }
+  ],
+  "videos": [
+    {
+      "id": "kBffeMjGJe4",
+      "title": "일본 편의점에서 발견한 신상 아이스크림",
+      "channel": "공간 탐닉 Space Tamnik",
+      "views": 356076,
+      "thumb": "https://i.ytimg.com/vi/kBffeMjGJe4/mqdefault.jpg"
+    },
+    {
+      "id": "K6dcvSxrxnE",
+      "title": "요즘 관장음료로 불린다는 편의점 신상 펩시",
+      "channel": "이건 왜?",
+      "views": 298870,
+      "thumb": "https://i.ytimg.com/vi/K6dcvSxrxnE/mqdefault.jpg"
+    },
+    {
+      "id": "2fMa-dPUj-Q",
+      "title": "내가 이거 추천 안 하는 이유 #편의점 #신상",
+      "channel": "냠냠",
+      "views": 182561,
+      "thumb": "https://i.ytimg.com/vi/2fMa-dPUj-Q/mqdefault.jpg"
+    },
+    {
+      "id": "A8RtkcrLSA8",
+      "title": "코스트코 요즘 신상! 999원 우동면부터 편의점 대란템 3D 아이스크림까지! 솔직리뷰🐷아돼삼TV | 마트리뷰 NO.1채널",
+      "channel": "아돼삼TV-사서 써봤더니",
+      "views": 106490,
+      "thumb": "https://i.ytimg.com/vi/A8RtkcrLSA8/mqdefault.jpg"
+    },
+    {
+      "id": "6d1xLThJ4Pg",
+      "title": "CU·GS25부터 와플대학·요아정까지, 22종으로 푸짐한 신빵털이",
+      "channel": "빵튜브 뽀니 BreadTube",
+      "views": 104239,
+      "thumb": "https://i.ytimg.com/vi/6d1xLThJ4Pg/mqdefault.jpg"
+    },
+    {
+      "id": "lmTMaCCyBOo",
+      "title": "에어팟까지 나왔다는 다이소 신상 근황 ㄷㄷ",
+      "channel": "살림남 The Life",
+      "views": 102881,
+      "thumb": "https://i.ytimg.com/vi/lmTMaCCyBOo/mqdefault.jpg"
     }
   ]
 }
