@@ -41,7 +41,10 @@ const ANCHOR = '편의점'; // 모든 조회 묶음에 함께 넣어, 서로 다
 const log = (...a) => console.log('[build]', ...a);
 const jfetch = async (url, opt) => {
   const r = await fetch(url, opt);
-  if (!r.ok) throw new Error(`${r.status} ${url.slice(0, 60)}`);
+  if (!r.ok) {
+    const body = (await r.text().catch(() => '')).slice(0, 300); // 거절 이유를 로그에 남김
+    throw new Error(`${r.status} ${url.slice(0, 60)} ${body}`);
+  }
   return r.json();
 };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
