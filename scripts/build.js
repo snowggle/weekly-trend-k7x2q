@@ -453,7 +453,7 @@ h2{font-size:21px;margin-bottom:10px;color:#CC3A24}h2 i{font-size:18px;font-weig
 .pola .shot{display:block;aspect-ratio:1;background:#B7BC93;overflow:hidden}.pola img{width:100%;height:100%;object-fit:cover;display:block}
 .pola b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.4;margin-top:6px}
 .pola small{display:block;font-size:10px;color:#85604F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:10px;margin-top:10px;max-height:150px;overflow:hidden}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:10px;margin-top:10px}
 .duo .tile{padding:8px 14px}.duo h2{font-size:16px;margin-bottom:6px}.duo .chips span{padding:3px 8px;font-size:11px}.duo .when{padding:3px 0}.duo .when em{font-size:18px;width:46px}.duo .when b{font-size:12px}.duo .when small{font-size:10px}
 .rising{background:#6F7A43;color:#F7E6E2}.rising h2{color:#F7C3C9}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid #F7C3C9;border-radius:99px;padding:6px 11px;font-size:13px;font-weight:600}
