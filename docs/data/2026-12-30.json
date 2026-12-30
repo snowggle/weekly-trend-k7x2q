@@ -1,158 +1,506 @@
 {
   "date": "2026-12-30",
-  "headline": "이번 주 가장 많이 찾은 푸드·유행어·아이템",
+  "combos": [
+    {
+      "id": "Ts4O9x_U4WM",
+      "title": "편의점 라면 주먹으로 박살 내고 17분 만에 끝낸 뒤 먼저 가 봐도 되냐는 황진선 #흑백요리사",
+      "channel": "궁금칩",
+      "published": "2026-12-24T08:01:15Z",
+      "views": 554259,
+      "thumb": "https://i.ytimg.com/vi/Ts4O9x_U4WM/mqdefault.jpg",
+      "daily": 94208,
+      "ratio": 33.6
+    },
+    {
+      "id": "WiMAkadI3aQ",
+      "title": "전자레인지 1분 30초! 3천원대 편의점 에그치즈 마약토스트 🍞🍳 #편의점레시피 #마약토스트 #shorts",
+      "channel": "생활 꿀팁 저장소",
+      "published": "2026-12-18T08:13:08Z",
+      "views": 551784,
+      "thumb": "https://i.ytimg.com/vi/WiMAkadI3aQ/mqdefault.jpg",
+      "daily": 46466,
+      "ratio": 631.3
+    },
+    {
+      "id": "pozOIEi33bo",
+      "title": "편의점 2분컷으로 가능한 만두전골",
+      "channel": "레시피 읽어주는 여자",
+      "published": "2026-12-18T08:07:26Z",
+      "views": 292073,
+      "thumb": "https://i.ytimg.com/vi/pozOIEi33bo/mqdefault.jpg",
+      "daily": 24587,
+      "ratio": 0.3
+    },
+    {
+      "id": "GY8K3xPXSn4",
+      "title": "요즘 유행(했으면) 하는 편의점 꿀조합 TOP3",
+      "channel": "웃소 Wootso",
+      "published": "2026-12-23T08:30:32Z",
+      "views": 51105,
+      "thumb": "https://i.ytimg.com/vi/GY8K3xPXSn4/mqdefault.jpg",
+      "daily": 7446,
+      "ratio": 0
+    },
+    {
+      "id": "-xI0DNRc2MY",
+      "title": "일본 편의점 타마고산도 레시피 #계란샌드위치",
+      "channel": "오메추 : 오늘의 메뉴를 추천합니다",
+      "published": "2026-12-27T13:41:05Z",
+      "views": 11455,
+      "thumb": "https://i.ytimg.com/vi/-xI0DNRc2MY/mqdefault.jpg",
+      "daily": 4327,
+      "ratio": 0.2
+    },
+    {
+      "id": "kc_vr9lCiM8",
+      "title": "기대 안 했는데 대박 난 노브랜드 2,980원 파스타 #노브랜드 #편의점꿀조합 #리뷰",
+      "channel": "리뷰하는개미",
+      "published": "2026-12-25T09:31:27Z",
+      "views": 19782,
+      "thumb": "https://i.ytimg.com/vi/kc_vr9lCiM8/mqdefault.jpg",
+      "daily": 4104,
+      "ratio": 3.3
+    },
+    {
+      "id": "7jk129YIxhQ",
+      "title": "[편의점 꿀조합] 삼각김밥 + 컵라면 국물 리조또 #shorts",
+      "channel": "쩝쩝박사TV",
+      "published": "2026-12-22T04:41:17Z",
+      "views": 29761,
+      "thumb": "https://i.ytimg.com/vi/7jk129YIxhQ/mqdefault.jpg",
+      "daily": 3710,
+      "ratio": 2480.1
+    },
+    {
+      "id": "-W9NkEoqsa0",
+      "title": "출근 전 5분 컷! 미니 에어프라이어 에그 치즈 토스트 #자취요리 #편의점레시피 #Shorts",
+      "channel": "뚝딱 한 그릇 · 칭찬집밥",
+      "published": "2026-12-22T23:49:43Z",
+      "views": 15312,
+      "thumb": "https://i.ytimg.com/vi/-W9NkEoqsa0/mqdefault.jpg",
+      "daily": 2119,
+      "ratio": 464
+    },
+    {
+      "id": "gyXAAWF03oM",
+      "title": "cu 무제토스트+가나초콜릿 조합 강추 #편의점먹방 #무제토스트 #asmr #eating #mukbang #먹방 #koreanfood #eatingshow #yummy #foodie",
+      "channel": "루루맘 양갱",
+      "published": "2026-12-28T12:34:41Z",
+      "views": 3280,
+      "thumb": "https://i.ytimg.com/vi/gyXAAWF03oM/mqdefault.jpg",
+      "daily": 1937,
+      "ratio": 0.2
+    }
+  ],
+  "ingredients": [
+    {
+      "kw": "치즈",
+      "count": 19
+    },
+    {
+      "kw": "라면",
+      "count": 15
+    },
+    {
+      "kw": "계란",
+      "count": 7
+    },
+    {
+      "kw": "커피",
+      "count": 6
+    },
+    {
+      "kw": "불닭",
+      "count": 5
+    },
+    {
+      "kw": "만두",
+      "count": 4
+    },
+    {
+      "kw": "삼각김밥",
+      "count": 3
+    },
+    {
+      "kw": "까르보",
+      "count": 3
+    },
+    {
+      "kw": "스팸",
+      "count": 3
+    },
+    {
+      "kw": "빵",
+      "count": 3
+    },
+    {
+      "kw": "소시지",
+      "count": 3
+    },
+    {
+      "kw": "우유",
+      "count": 3
+    }
+  ],
+  "pairs": [
+    {
+      "kw": "라면 + 치즈",
+      "count": 6
+    },
+    {
+      "kw": "불닭 + 치즈",
+      "count": 3
+    },
+    {
+      "kw": "치즈 + 소시지",
+      "count": 3
+    },
+    {
+      "kw": "불닭 + 까르보",
+      "count": 2
+    },
+    {
+      "kw": "치즈 + 떡볶이",
+      "count": 2
+    },
+    {
+      "kw": "라면 + 계란",
+      "count": 2
+    },
+    {
+      "kw": "우유 + 바나나",
+      "count": 2
+    },
+    {
+      "kw": "불닭 + 라면",
+      "count": 2
+    }
+  ],
+  "words": [
+    {
+      "kw": "천원대",
+      "count": 8
+    },
+    {
+      "kw": "전자레인지",
+      "count": 7
+    },
+    {
+      "kw": "한국",
+      "count": 7
+    },
+    {
+      "kw": "일본",
+      "count": 6
+    },
+    {
+      "kw": "자취요리",
+      "count": 4
+    },
+    {
+      "kw": "가성비",
+      "count": 4
+    },
+    {
+      "kw": "외국인반응",
+      "count": 3
+    },
+    {
+      "kw": "마크정식",
+      "count": 3
+    }
+  ],
   "cards": [
     {
-      "cat": "food",
-      "kw": "샤브샤브",
-      "why": "지난주보다 검색이 18% 늘었어요.",
-      "score": 64,
-      "change": 18
-    },
-    {
-      "cat": "food",
-      "kw": "딸기 케이크",
-      "why": "지난주보다 검색이 27% 늘었어요.",
-      "score": 52,
-      "change": 27
-    },
-    {
-      "cat": "item",
-      "kw": "롱패딩",
-      "why": "지난주보다 검색이 39% 늘었어요.",
-      "score": 41,
-      "change": 39
-    },
-    {
-      "cat": "food",
       "kw": "뱅쇼",
-      "why": "지난주보다 검색이 52% 늘었어요.",
-      "score": 39,
+      "index": 26,
       "change": 52
     },
     {
-      "cat": "food",
-      "kw": "떡국",
-      "why": "지난주보다 1.1배 이상 검색이 늘었어요.",
-      "score": 36,
-      "change": 112
+      "kw": "불닭볶음면",
+      "index": 15,
+      "change": 51
     },
     {
-      "cat": "item",
-      "kw": "다이어리",
-      "why": "지난주보다 검색이 27% 늘었어요.",
-      "score": 36,
-      "change": 27
+      "kw": "하이볼",
+      "index": 5,
+      "change": 26
     },
     {
-      "cat": "item",
-      "kw": "귀마개",
-      "why": "지난주보다 검색이 33% 늘었어요.",
-      "score": 9,
-      "change": 33
-    },
-    {
-      "cat": "item",
-      "kw": "새해 선물",
-      "why": "지난주보다 2.1배 이상 검색이 늘었어요.",
-      "score": 6,
-      "change": 209
-    }
-  ],
-  "google": [
-    {
-      "kw": "교수신문",
-      "traffic": "500+",
-      "news": "교수는 줄고 있는데 ‘논문·저술’은 늘었다… 연구비는 '상위 20곳’으로 더 쏠려"
-    },
-    {
-      "kw": "엑소",
-      "traffic": "200+",
-      "news": "첸·백현·시우민 엑소 탈퇴…SM \"더 이상 멤버 아니다\""
-    },
-    {
-      "kw": "성과급",
-      "traffic": "2000+",
-      "news": "신한은행 올해 성과급 350%+α…최대 520% 전망"
-    },
-    {
-      "kw": "국민건강보험공단",
-      "traffic": "1000+",
-      "news": "\"건보공단, 5·6급을 4급으로 계산해 인건비 5천192억 과다집행\""
-    },
-    {
-      "kw": "무기",
-      "traffic": "500+",
-      "news": "방사청, 연구개발 기술평가 배점 80→90점…저가 경쟁 막는다"
-    },
-    {
-      "kw": "하이닉스 배당금",
-      "traffic": "200+",
-      "news": "신한증권, '삼전·닉스' 목표가↓…\"메모리 현물 가격 하락\""
-    }
-  ],
-  "season": [
-    {
-      "label": "12.31",
-      "name": "송년 · 카운트다운",
-      "desc": "홈파티 음식, 샴페인·와인, 불꽃놀이 명소 검색이 오르는 시기",
-      "left": 1
-    },
-    {
-      "label": "1.1",
-      "name": "새해 시작",
-      "desc": "다이어리, 운세, 떡국, 새해 목표 관련 키워드가 함께 움직이는 시기",
-      "left": 2
-    },
-    {
-      "label": "2.7",
-      "name": "설 연휴",
-      "desc": "선물세트 비교, 귀성길 정보, 차례상 준비 검색이 오르는 흐름",
-      "left": 39
+      "kw": "스트링치즈",
+      "index": 3,
+      "change": 15
     }
   ],
   "videos": [
     {
-      "id": "kBffeMjGJe4",
-      "title": "일본 편의점에서 발견한 신상 아이스크림",
-      "channel": "공간 탐닉 Space Tamnik",
-      "views": 378672,
-      "thumb": "https://i.ytimg.com/vi/kBffeMjGJe4/mqdefault.jpg"
-    },
-    {
       "id": "K6dcvSxrxnE",
       "title": "요즘 관장음료로 불린다는 편의점 신상 펩시",
       "channel": "이건 왜?",
-      "views": 376992,
+      "views": 381165,
       "thumb": "https://i.ytimg.com/vi/K6dcvSxrxnE/mqdefault.jpg"
+    },
+    {
+      "id": "kBffeMjGJe4",
+      "title": "일본 편의점에서 발견한 신상 아이스크림",
+      "channel": "공간 탐닉 Space Tamnik",
+      "views": 380463,
+      "thumb": "https://i.ytimg.com/vi/kBffeMjGJe4/mqdefault.jpg"
     },
     {
       "id": "2fMa-dPUj-Q",
       "title": "내가 이거 추천 안 하는 이유 #편의점 #신상",
       "channel": "냠냠",
-      "views": 188358,
+      "views": 188688,
       "thumb": "https://i.ytimg.com/vi/2fMa-dPUj-Q/mqdefault.jpg"
     },
     {
       "id": "DgWNtMsIKVI",
       "title": "CU 신상 디저트들 털어왔슈",
       "channel": "김채옹이 CHONG",
-      "views": 109637,
+      "views": 110246,
       "thumb": "https://i.ytimg.com/vi/DgWNtMsIKVI/mqdefault.jpg"
-    },
-    {
-      "id": "6d1xLThJ4Pg",
-      "title": "CU·GS25부터 와플대학·요아정까지, 22종으로 푸짐한 신빵털이",
-      "channel": "빵튜브 뽀니 BreadTube",
-      "views": 107994,
-      "thumb": "https://i.ytimg.com/vi/6d1xLThJ4Pg/mqdefault.jpg"
     },
     {
       "id": "A8RtkcrLSA8",
       "title": "코스트코 요즘 신상! 999원 우동면부터 편의점 대란템 3D 아이스크림까지! 솔직리뷰🐷아돼삼TV | 마트리뷰 NO.1채널",
       "channel": "아돼삼TV-사서 써봤더니",
-      "views": 107530,
+      "views": 107597,
       "thumb": "https://i.ytimg.com/vi/A8RtkcrLSA8/mqdefault.jpg"
+    },
+    {
+      "id": "yOH9k50AWbQ",
+      "title": "불닭볶음면과 김밥🔥 세븐일레븐 편의점 먹방! 묵은지 참치김밥, 불고기만두, 신상 과자, 펩시 요거트 MUKBANG",
+      "channel": "까니짱 [ KANI, 蟹ちゃん]",
+      "views": 97858,
+      "thumb": "https://i.ytimg.com/vi/yOH9k50AWbQ/mqdefault.jpg"
     }
-  ]
+  ],
+  "season": [
+    {
+      "label": "12.31",
+      "name": "송년 · 카운트다운",
+      "desc": "홈파티 안주·하이볼·논알코올 조합",
+      "left": 1
+    },
+    {
+      "label": "1.1",
+      "name": "새해 시작",
+      "desc": "떡국·만두 간편식, 새해 첫 끼 조합",
+      "left": 2
+    },
+    {
+      "label": "2.7",
+      "name": "설 연휴",
+      "desc": "명절 남은 음식 활용, 귀성길 간식 조합",
+      "left": 39
+    }
+  ],
+  "last": [],
+  "lastDate": "",
+  "counts": {
+    "라면": 15,
+    "치즈": 19,
+    "만두": 4,
+    "계란": 7,
+    "샌드위치": 1,
+    "파스타": 2,
+    "삼각김밥": 3,
+    "초코": 1,
+    "커피": 6,
+    "불닭": 5,
+    "김밥": 2,
+    "까르보": 3,
+    "요거트": 1,
+    "떡볶이": 2,
+    "김치": 2,
+    "스팸": 3,
+    "어묵": 2,
+    "빵": 3,
+    "소시지": 3,
+    "케이크": 1,
+    "딸기": 2,
+    "우유": 3,
+    "바나나": 2,
+    "마요네즈": 1,
+    "참치": 1,
+    "젤리": 1,
+    "마라": 1,
+    "로제": 1,
+    "크림": 1
+  },
+  "v2": {
+    "date": "2026-12-30",
+    "headline": "이번 주 가장 많이 찾은 푸드·아이템",
+    "cards": [
+      {
+        "cat": "food",
+        "kw": "떡국",
+        "why": "지난주보다 검색이 112% 늘었어요.",
+        "score": 11,
+        "change": 112,
+        "fresh": false
+      },
+      {
+        "cat": "food",
+        "kw": "뱅쇼",
+        "why": "지난주보다 검색이 52% 늘었어요.",
+        "score": 26,
+        "change": 52,
+        "fresh": false
+      },
+      {
+        "cat": "food",
+        "kw": "딸기 케이크",
+        "why": "지난주보다 검색이 27% 늘었어요.",
+        "score": 16,
+        "change": 27,
+        "fresh": false
+      },
+      {
+        "cat": "food",
+        "kw": "샤브샤브",
+        "why": "지난주보다 검색이 18% 늘었어요.",
+        "score": 68,
+        "change": 18,
+        "fresh": false
+      },
+      {
+        "cat": "food",
+        "kw": "닭갈비",
+        "why": "지난주보다 검색이 11% 늘었어요.",
+        "score": 28,
+        "change": 11,
+        "fresh": false
+      },
+      {
+        "cat": "food",
+        "kw": "가래떡",
+        "why": "지난주보다 검색이 10% 늘었어요.",
+        "score": 4,
+        "change": 10,
+        "fresh": false
+      },
+      {
+        "cat": "item",
+        "kw": "새해 선물",
+        "why": "지난주보다 검색이 209% 늘었어요.",
+        "score": 5,
+        "change": 209,
+        "fresh": false
+      },
+      {
+        "cat": "item",
+        "kw": "서인영",
+        "why": "지난주보다 검색이 148% 늘었어요.",
+        "score": 27,
+        "change": 148,
+        "fresh": true
+      },
+      {
+        "cat": "item",
+        "kw": "쿠퍼 플래그",
+        "why": "지난주보다 검색이 115% 늘었어요.",
+        "score": 9,
+        "change": 115,
+        "fresh": true
+      }
+    ],
+    "google": [
+      {
+        "kw": "서인영",
+        "traffic": "5000+",
+        "news": "\"남편 최지훈 얼굴 공개\" 서인영, 십자가 앞 '경건 그 자체' 결혼식 현장 공개 [순간포착]"
+      },
+      {
+        "kw": "메가프로젝트",
+        "traffic": "200+",
+        "news": "[단독] 산업은행 ‘李정부 메가프로젝트’ 4조규모 전용대출 만든다"
+      },
+      {
+        "kw": "추신수",
+        "traffic": "100+",
+        "news": "SSG 추신수 보좌역 부부, 한부모가정에 후원금 5천만원 기부"
+      },
+      {
+        "kw": "세종특별자치시장",
+        "traffic": "200+",
+        "news": "행정수도 완성·자족기능 확충…세종시, 내년 5대 핵심과제 추진"
+      },
+      {
+        "kw": "쿠퍼 플래그",
+        "traffic": "200+",
+        "news": "플래그, NBA 최연소 ‘40점·15어시스트’…댈러스 4연승"
+      },
+      {
+        "kw": "신영증권",
+        "traffic": "500+",
+        "news": "\"100조 버는 삼성전자는 상상도 못했다\"…'2026년 나의 실수' 보고서"
+      }
+    ],
+    "season": [
+      {
+        "label": "12.31",
+        "name": "송년 · 카운트다운",
+        "desc": "홈파티 안주·하이볼·논알코올 조합",
+        "left": 1
+      },
+      {
+        "label": "1.1",
+        "name": "새해 시작",
+        "desc": "떡국·만두 간편식, 새해 첫 끼 조합",
+        "left": 2
+      },
+      {
+        "label": "2.7",
+        "name": "설 연휴",
+        "desc": "명절 남은 음식 활용, 귀성길 간식 조합",
+        "left": 39
+      }
+    ],
+    "videos": [
+      {
+        "id": "K6dcvSxrxnE",
+        "title": "요즘 관장음료로 불린다는 편의점 신상 펩시",
+        "channel": "이건 왜?",
+        "views": 381165,
+        "thumb": "https://i.ytimg.com/vi/K6dcvSxrxnE/mqdefault.jpg"
+      },
+      {
+        "id": "kBffeMjGJe4",
+        "title": "일본 편의점에서 발견한 신상 아이스크림",
+        "channel": "공간 탐닉 Space Tamnik",
+        "views": 380463,
+        "thumb": "https://i.ytimg.com/vi/kBffeMjGJe4/mqdefault.jpg"
+      },
+      {
+        "id": "2fMa-dPUj-Q",
+        "title": "내가 이거 추천 안 하는 이유 #편의점 #신상",
+        "channel": "냠냠",
+        "views": 188688,
+        "thumb": "https://i.ytimg.com/vi/2fMa-dPUj-Q/mqdefault.jpg"
+      },
+      {
+        "id": "DgWNtMsIKVI",
+        "title": "CU 신상 디저트들 털어왔슈",
+        "channel": "김채옹이 CHONG",
+        "views": 110267,
+        "thumb": "https://i.ytimg.com/vi/DgWNtMsIKVI/mqdefault.jpg"
+      },
+      {
+        "id": "6d1xLThJ4Pg",
+        "title": "CU·GS25부터 와플대학·요아정까지, 22종으로 푸짐한 신빵털이",
+        "channel": "빵튜브 뽀니 BreadTube",
+        "views": 108250,
+        "thumb": "https://i.ytimg.com/vi/6d1xLThJ4Pg/mqdefault.jpg"
+      },
+      {
+        "id": "A8RtkcrLSA8",
+        "title": "코스트코 요즘 신상! 999원 우동면부터 편의점 대란템 3D 아이스크림까지! 솔직리뷰🐷아돼삼TV | 마트리뷰 NO.1채널",
+        "channel": "아돼삼TV-사서 써봤더니",
+        "views": 107597,
+        "thumb": "https://i.ytimg.com/vi/A8RtkcrLSA8/mqdefault.jpg"
+      }
+    ]
+  }
 }
