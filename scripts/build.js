@@ -393,7 +393,7 @@ function renderV2(d) {
 <li><em>${i + 3}</em><span class="name"><b>${esc(c.kw)}</b><small>${tag[c.cat]}${c.fresh ? ' · 이번 주 새로 뜸' : ''}${c.score != null ? ` · 상대지수 ${c.score}` : ''}</small></span>${c.score != null ? `<span class="pct">▲${c.change}%</span>` : ''}</li>`).join('');
 
   const clips = videos.length
-    ? `<section class="tile clips">${dots()}<h2>편의점 신상 <i>scenes</i></h2><div class="row6">${videos
+    ? `<section class="tile clips">${dots()}<h2>이번 주 먹거리 신상 <i>scenes</i></h2><div class="row6">${videos
         .map((v) => `<a class="pola" ${link(v)}><span class="shot">${img(v.thumb)}</span><b>${esc(v.title)}</b><small>${esc(v.channel)} · 조회수 ${fmt(v.views)}</small></a>`).join('')}</div></section>`
     : '';
 
@@ -531,12 +531,17 @@ async function youtubeFood(popular) {
 // 제목에 먹거리 단어가 있어야 하고, 음악·게임·뉴스·사건 등은 제외. 한 채널 최대 2개, 조회수 순 6개.
 const FOOD_WIDE_RE = /먹방|리뷰|먹어|맛|요리|레시피|디저트|간식|음료|신상|신제품|맛집|편의점|마트|카페|빵|과자|라면|치킨|피자|버거|떡볶이|케이크|아이스크림|커피|주스|맥주|소주|와인|하이볼|김밥|도시락|국수|파스타|초밥|삼겹살|족발|국밥|쿠키|초콜릿|젤리|우유|음식|먹는|먹어봤|먹방/;
 async function youtubeFoodWide(popular) {
+  // 검색어 자체가 먹거리라서 제목 단어 검사는 생략 (카테고리·음악·게임·뉴스 제외만 적용)
+  const queries = ['신상 먹방', '요즘 유행 디저트', '화제의 음식', '요즘 뜨는 간식', '신상 음료 리뷰', '신메뉴 맛집', '신상 라면 리뷰', '요즘 핫한 음식', '디저트 카페 신메뉴', '유행하는 요리 레시피'];
   let searched = [];
-  try { searched = await youtubeSearch(['신상 먹방', '디저트 신상', '신상 간식', '음료 신상'], 7); }
+  try { searched = await youtubeSearch(queries, 7); }
   catch (e) { log('먹거리 신상 검색 실패(인기 차트만 사용):', e.message); }
   const seen = new Set(), perChannel = {};
-  return [...popular, ...searched]
-    .filter((v) => usable(v) && FOOD_WIDE_RE.test(v.title) && (seen.has(v.id) ? false : seen.add(v.id)))
+  return [
+    ...popular.filter((v) => usable(v) && FOOD_WIDE_RE.test(v.title)),
+    ...searched.filter((v) => usable(v)),
+  ]
+    .filter((v) => (seen.has(v.id) ? false : seen.add(v.id)))
     .sort((a, b) => b.views - a.views)
     .filter((v) => (perChannel[v.channelId] = (perChannel[v.channelId] || 0) + 1) <= 2)
     .slice(0, 6)
