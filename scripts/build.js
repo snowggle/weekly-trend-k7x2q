@@ -90,7 +90,7 @@ async function naverRising(words, anchor) {
       const v = series(w);
       const cur = avg(v.slice(-7)), prev = avg(v.slice(0, 7));
       const index = (cur / base) * 100; // 기준어(편의점 등) 검색량 = 100
-      if (index < 1 || !prev) continue; // 검색량이 너무 적은 말 제외
+      if (index < 5 || !prev) continue; // 검색량이 너무 적은 말(상대지수 5 미만) 제외
       const change = Math.round(((cur - prev) / prev) * 100);
       if (change >= 10) list.push({ kw: w, index: Math.round(index), change });
     }
@@ -397,7 +397,7 @@ function renderV2(d) {
 <li><em>${i + 3}</em><span class="name"><b>${esc(c.kw)}</b><small>${tag[c.cat]}${c.fresh ? ' · 이번 주 새로 뜸' : ''}${c.score != null ? ` · 상대지수 ${c.score}` : ''}</small></span>${c.score != null ? `<span class="pct">▲${c.change}%</span>` : ''}</li>`).join('');
 
   const clips = videos.length
-    ? `<section class="tile clips">${dots()}<h2>이번 주 먹거리 신상 <i>scenes</i></h2><div class="row6">${videos
+    ? `<section class="tile clips">${dots()}<h2>이번주 화제 영상 <i>scenes</i></h2><div class="row6">${videos
         .map((v) => `<a class="pola" ${link(v)}><span class="shot">${img(v.thumb)}</span><b>${esc(v.title)}</b><small>${esc(v.channel)} · 조회수 ${fmt(v.views)}</small></a>`).join('')}</div></section>`
     : '';
 
@@ -453,8 +453,8 @@ h2{font-size:21px;margin-bottom:10px;color:#CC3A24}h2 i{font-size:18px;font-weig
 .pola .shot{display:block;aspect-ratio:1;background:#B7BC93;overflow:hidden}.pola img{width:100%;height:100%;object-fit:cover;display:block}
 .pola b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.4;margin-top:6px}
 .pola small{display:block;font-size:10px;color:#85604F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:10px;margin-top:10px}
-.duo .tile{padding:14px 20px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:10px;margin-top:10px;max-height:150px;overflow:hidden}
+.duo .tile{padding:8px 14px}.duo h2{font-size:16px;margin-bottom:6px}.duo .chips span{padding:3px 8px;font-size:11px}.duo .when{padding:3px 0}.duo .when em{font-size:18px;width:46px}.duo .when b{font-size:12px}.duo .when small{font-size:10px}
 .rising{background:#6F7A43;color:#F7E6E2}.rising h2{color:#F7C3C9}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid #F7C3C9;border-radius:99px;padding:6px 11px;font-size:13px;font-weight:600}
 .when{display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid #CC3A24}
@@ -472,7 +472,7 @@ main{padding:8px}header{grid-template-columns:1fr;text-align:center;gap:2px}head
 <div class="lead"${pair ? '' : ' style="grid-template-columns:1fr"'}>${photo}${pair}</div>
 ${list ? `<section class="tile rank"><ol>${list}</ol></section>` : ''}
 ${clips}${rising || season ? `<div class="duo">${rising}${season}</div>` : ''}
-<footer>${esc(d.headline)}. 상대지수는 네이버 데이터랩이 제공하는 상대 지표이며 실제 검색 횟수가 아닙니다. 출처: 네이버 데이터랩 · 유튜브 · 구글 트렌드(보조).<br>일부 링크는 제휴 링크일 수 있으며 구매 시 운영자가 수수료를 받을 수 있습니다.</footer>
+<footer>${esc(d.headline)}. 상대지수는 네이버 데이터랩이 제공하는 상대 지표이며 실제 검색 횟수가 아닙니다. 출처: 네이버 데이터랩 · 유튜브 · 구글 트렌드(보조).</footer>
 </main></body></html>`;
 }
 
@@ -484,13 +484,17 @@ async function youtubePopular() {
   return (await jfetch(u)).items.map(ytVideo);
 }
 
+// 정치·사건·사고 기사는 푸드/아이템 콘셉트와 안 맞아 제외 (예: 인물 이름이 급상승해도 제외)
+const NEWS_BLOCK = /정치|검찰|탄핵|구형|재판|수사|체포|사건|사고|사망|대통령|총장|국회|선거|의원|장관|단독|횡령|부당대출|살인|범죄/;
+// 구글 급상승 검색어가 '아이템'으로 쓸 만한지 기사 제목으로 판단
+const ITEM_HINT = /신상|출시|선물|세트|판매|할인|가격|용품|먹|맛|요리|간식|디저트|음식|리뷰|추천|쇼핑|방한|난방|보온|패딩/;
 async function googleRising() {
   const xml = await (await fetch('https://trends.google.com/trending/rss?geo=KR')).text();
-  const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 6).map((m) => {
+  const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
     const b = m[1];
     const g = (re) => (b.match(re) || [, ''])[1].replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
     return { kw: g(/<title>([\s\S]*?)<\/title>/), traffic: g(/<ht:approx_traffic>([\s\S]*?)<\/ht:approx_traffic>/), news: g(/<ht:news_item_title>([\s\S]*?)<\/ht:news_item_title>/) };
-  });
+  }).filter((x) => !NEWS_BLOCK.test(x.news)).slice(0, 6);
   if (!items.length) throw new Error('empty rss');
   return items;
 }
@@ -591,7 +595,7 @@ async function youtubeFoodWide(popular) {
   let freshItems = [];
   try {
     const fromTitles = newWords(popular.filter((v) => usable(v) && EAT_RE.test(v.title))); // 먹거리 영상 제목만
-    const fromGoogle = (v2.google || []).map((g) => g.kw);
+    const fromGoogle = (v2.google || []).filter((g) => ITEM_HINT.test(g.news)).map((g) => g.kw);
     freshItems = [...new Set([...fromTitles.map((x) => x.kw), ...fromGoogle])]
       .filter((kw) => kw && !SEEDS.item.includes(kw) && !SEEDS.food.includes(kw))
       .slice(0, 16);
