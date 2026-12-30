@@ -527,6 +527,22 @@ async function youtubeFood(popular) {
     .map(({ id, title, channel, views, thumb }) => ({ id, title, channel, views, thumb }));
 }
 
+// 버전 2용 푸드 영상: 편의점 한정 없이 먹거리 전체 (인기 차트 + 최근 7일 '신상 먹거리' 검색)
+// 제목에 먹거리 단어가 있어야 하고, 음악·게임·뉴스·사건 등은 제외. 한 채널 최대 2개, 조회수 순 6개.
+const FOOD_WIDE_RE = /먹방|리뷰|먹어|맛|요리|레시피|디저트|간식|음료|신상|신제품|맛집|편의점|마트|카페|빵|과자|라면|치킨|피자|버거|떡볶이|케이크|아이스크림|커피|주스|맥주|소주|와인|하이볼|김밥|도시락|국수|파스타|초밥|삼겹살|족발|국밥|쿠키|초콜릿|젤리|우유|음식|먹는|먹어봤|먹방/;
+async function youtubeFoodWide(popular) {
+  let searched = [];
+  try { searched = await youtubeSearch(['신상 먹방', '디저트 신상', '신상 간식', '음료 신상'], 7); }
+  catch (e) { log('먹거리 신상 검색 실패(인기 차트만 사용):', e.message); }
+  const seen = new Set(), perChannel = {};
+  return [...popular, ...searched]
+    .filter((v) => usable(v) && FOOD_WIDE_RE.test(v.title) && (seen.has(v.id) ? false : seen.add(v.id)))
+    .sort((a, b) => b.views - a.views)
+    .filter((v) => (perChannel[v.channelId] = (perChannel[v.channelId] || 0) + 1) <= 2)
+    .slice(0, 6)
+    .map(({ id, title, channel, views, thumb }) => ({ id, title, channel, views, thumb }));
+}
+
 // ── main ────────────────────────────────────────────────────────────────────
 // 버전 1: 편의점 꿀조합 찾기 / 버전 2: 이번 주 전체 트렌드(푸드 중심)
 // 두 버전은 같은 실행에서 만들어지고, 데이터 파일 하나(docs/data/날짜.json)에 함께 저장됩니다.
@@ -560,7 +576,7 @@ async function youtubeFood(popular) {
   const v2 = { date: TODAY, headline: '이번 주 가장 많이 찾은 푸드·아이템', cards: [], google: null, season: v1.season, videos: [] };
   let popular = [];
   try { popular = await youtubePopular(); } catch (e) { log('유튜브 인기 실패, 건너뜀:', e.message); }
-  try { v2.videos = await youtubeFood(popular); } catch (e) { log('유튜브 푸드 코너 실패, 건너뜀:', e.message); }
+  try { v2.videos = await youtubeFoodWide(popular); } catch (e) { log('유튜브 푸드 코너 실패, 건너뜀:', e.message); }
   try { v2.google = await googleRising(); } catch (e) { log('구글 급상승 실패 → 코너 숨김:', e.message); }
   // 이번 주 새 아이템 후보: 인기 차트 영상 제목에서 반복된 말 + 구글 급상승 검색어 (상시 목록에 없는 것만)
   let freshItems = [];
