@@ -62,7 +62,7 @@
   "google": [
     {
       "kw": "교수신문",
-      "traffic": "200+",
+      "traffic": "500+",
       "news": "교수는 줄고 있는데 ‘논문·저술’은 늘었다… 연구비는 '상위 20곳’으로 더 쏠려"
     },
     {
@@ -72,7 +72,7 @@
     },
     {
       "kw": "성과급",
-      "traffic": "1000+",
+      "traffic": "2000+",
       "news": "신한은행 올해 성과급 350%+α…최대 520% 전망"
     },
     {
@@ -116,43 +116,43 @@
       "id": "kBffeMjGJe4",
       "title": "일본 편의점에서 발견한 신상 아이스크림",
       "channel": "공간 탐닉 Space Tamnik",
-      "views": 378528,
+      "views": 378672,
       "thumb": "https://i.ytimg.com/vi/kBffeMjGJe4/mqdefault.jpg"
     },
     {
       "id": "K6dcvSxrxnE",
       "title": "요즘 관장음료로 불린다는 편의점 신상 펩시",
       "channel": "이건 왜?",
-      "views": 376757,
+      "views": 376992,
       "thumb": "https://i.ytimg.com/vi/K6dcvSxrxnE/mqdefault.jpg"
     },
     {
       "id": "2fMa-dPUj-Q",
       "title": "내가 이거 추천 안 하는 이유 #편의점 #신상",
       "channel": "냠냠",
-      "views": 188319,
+      "views": 188358,
       "thumb": "https://i.ytimg.com/vi/2fMa-dPUj-Q/mqdefault.jpg"
-    },
-    {
-      "id": "QVGUKYKZcE4",
-      "title": "Because I Will",
-      "channel": "PATEKO - Topic",
-      "views": 150050,
-      "thumb": "https://i.ytimg.com/vi/QVGUKYKZcE4/mqdefault.jpg"
     },
     {
       "id": "DgWNtMsIKVI",
       "title": "CU 신상 디저트들 털어왔슈",
       "channel": "김채옹이 CHONG",
-      "views": 109606,
+      "views": 109637,
       "thumb": "https://i.ytimg.com/vi/DgWNtMsIKVI/mqdefault.jpg"
     },
     {
       "id": "6d1xLThJ4Pg",
       "title": "CU·GS25부터 와플대학·요아정까지, 22종으로 푸짐한 신빵털이",
       "channel": "빵튜브 뽀니 BreadTube",
-      "views": 107981,
+      "views": 107994,
       "thumb": "https://i.ytimg.com/vi/6d1xLThJ4Pg/mqdefault.jpg"
+    },
+    {
+      "id": "A8RtkcrLSA8",
+      "title": "코스트코 요즘 신상! 999원 우동면부터 편의점 대란템 3D 아이스크림까지! 솔직리뷰🐷아돼삼TV | 마트리뷰 NO.1채널",
+      "channel": "아돼삼TV-사서 써봤더니",
+      "views": 107530,
+      "thumb": "https://i.ytimg.com/vi/A8RtkcrLSA8/mqdefault.jpg"
     }
   ]
 }
