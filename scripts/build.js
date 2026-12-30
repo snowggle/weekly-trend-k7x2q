@@ -58,7 +58,8 @@ async function naverRising(words, anchor) {
   const list = [];
   for (let i = 0; i < words.length; i += 4) {
     const grp = [anchor, ...words.slice(i, i + 4)];
-    const hub = !!ENV.NAVER_HUB_ID;
+    // 공식 데이터랩(검색어트렌드) 키가 있으면 우선 사용, 없으면 API HUB 사용
+    const hub = !ENV.NAVER_CLIENT_ID && !!ENV.NAVER_HUB_ID;
     const j = await jfetch(hub
       ? 'https://naverapihub.apigw.ntruss.com/search-trend/v1/search'
       : 'https://openapi.naver.com/v1/datalab/search', {
