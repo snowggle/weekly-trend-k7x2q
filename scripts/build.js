@@ -123,6 +123,7 @@ const ytVideo = (v) => ({
   views: Number(v.statistics?.viewCount || 0),
   thumb: v.snippet.thumbnails?.medium?.url || '',
   desc: v.snippet.description || '',
+  category: v.snippet.categoryId || '',
 });
 async function youtubePopular() {
   const u = new URL(`${YT}/videos`);
@@ -133,16 +134,24 @@ async function youtubePopular() {
 }
 
 // 2-1) 푸드·편의점 신상 영상: 인기 급상승 중 키워드 필터 + 최근 7일 '편의점 신상' 검색(조회수순)
-const FOOD_RE = /편의점|CU|GS25|세븐일레븐|이마트24|신상|신제품|먹방|디저트|간식|라면|과자|맛집|레시피|케이크|빵|치킨|떡볶이/i;
+// 영상 코너 선별: 설명란은 보지 않고 '제목'만 검사 (설명란의 링크·해시태그 때문에 무관한 영상이 걸리는 것 방지)
+const STORE_RE = /편의점|(?<![A-Za-z])CU(?![A-Za-z])|GS25|세븐일레븐|이마트24|다이소|코스트코/; // CU는 단독 단어만
+const NEW_RE = /신상|신제품|새로 나온|출시/;
+const EAT_RE = /음식|음료|디저트|간식|라면|과자|빵|케이크|아이스크림|커피|우유|치킨|떡볶이|도시락|김밥|젤리|초콜릿|초코|버거|샌드위치|먹/;
+const SKIP_RE = /사건|난동|절도|폭행|강도|주식|주가|플레이리스트|playlist|official|M\/V/i;
+const SKIP_CATEGORY = new Set(['1', '10', '17', '20', '25']); // 영화, 음악, 스포츠, 게임, 뉴스
+const isFoodVideo = (v) =>
+  !SKIP_CATEGORY.has(v.category) && !/ - Topic$/.test(v.channel) && !SKIP_RE.test(v.title) &&
+  (STORE_RE.test(v.title) || (NEW_RE.test(v.title) && EAT_RE.test(v.title)));
 async function youtubeFood(popular) {
-  const picked = popular.filter((v) => FOOD_RE.test(v.title) || FOOD_RE.test(v.desc.slice(0, 200)));
+  const picked = popular;
   let found = [];
   try {
     const since = new Date(Date.now() - 7 * 86400000).toISOString();
     const s = new URL(`${YT}/search`);
     s.search = new URLSearchParams({
       part: 'snippet', q: '편의점 신상', type: 'video', order: 'viewCount', regionCode: 'KR',
-      relevanceLanguage: 'ko', publishedAfter: since, maxResults: '12', key: ENV.YOUTUBE_API_KEY,
+      relevanceLanguage: 'ko', publishedAfter: since, maxResults: '30', key: ENV.YOUTUBE_API_KEY,
     });
     const ids = (await jfetch(s)).items.map((i) => i.id.videoId).filter(Boolean);
     if (ids.length) {
@@ -153,7 +162,7 @@ async function youtubeFood(popular) {
   } catch (e) { log('유튜브 신상 검색 실패(인기 영상 필터만 사용):', e.message); }
   const seen = new Set();
   return [...picked, ...found]
-    .filter((v) => (seen.has(v.id) ? false : seen.add(v.id)))
+    .filter((v) => isFoodVideo(v) && (seen.has(v.id) ? false : seen.add(v.id)))
     .sort((a, b) => b.views - a.views)
     .slice(0, 6)
     .map(({ id, title, channel, views, thumb }) => ({ id, title, channel, views, thumb }));
